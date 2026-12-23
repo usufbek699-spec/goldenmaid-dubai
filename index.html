@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOLDEN MAID CLEANING — Trusted Home, Villa &amp; Deep Cleaning · Dubai, UAE</title>
+  <style>
+    :root {
+      --bg: #F0FDFA;
+      --white: #FFFFFF;
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --mint: #CCFBF1;
+      --gold: #D97706;
+      --ink: #132A27;
+      --muted: #526B67;
+      --border: rgba(15, 118, 110, 0.14);
+      --shadow: 0 20px 44px rgba(15, 118, 110, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.52;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    .promo-strip {
+      background: var(--teal-dark); color: #fff; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 16px; text-align: center;
+    }
+    .promo-strip span { color: #FDE68A; margin: 0 8px; }
+
+    header {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--teal-dark); }
+    .spark {
+      width: 42px; height: 42px; border-radius: 14px; background: var(--teal); color: #FDE68A;
+      display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900;
+    }
+    .brand-txt strong { display: block; font-size: 19px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.1; }
+    .brand-txt small { font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 700; }
+    .nav-links a:hover { color: var(--teal); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-size: 14px; font-weight: 800;
+      text-decoration: none; cursor: pointer; border: none; transition: 0.2s;
+    }
+    .btn-teal { background: var(--teal); color: #fff; box-shadow: 0 8px 22px rgba(15, 118, 110, 0.25); }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-outline { background: var(--white); color: var(--teal-dark); border: 1.5px solid var(--border); }
+    .hero {
+      padding: 50px 0 66px;
+      background: radial-gradient(circle at 86% 18%, rgba(15, 118, 110, 0.1), transparent 55%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+    .trust-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1px solid var(--border);
+      padding: 7px 15px; border-radius: 99px; font-size: 12.5px; font-weight: 800;
+      color: var(--teal); margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(34px, 4.8vw, 56px); line-height: 1.06; font-weight: 900; letter-spacing: -0.025em; margin-bottom: 18px; }
+    .hero-sub { font-size: 16.5px; color: var(--muted); max-width: 550px; margin-bottom: 28px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+
+    .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .b-box { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 15px; }
+    .b-box strong { display: block; font-size: 18px; font-weight: 900; color: var(--teal); }
+    .b-box span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Cleaning Calculator Card */
+    .calc-card {
+      background: var(--white); border: 1.5px solid var(--teal); border-radius: 24px; padding: 30px;
+      box-shadow: 0 24px 50px rgba(15, 118, 110, 0.14);
+    }
+    .c-tag {
+      display: inline-block; background: var(--mint); color: var(--teal-dark);
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 5px 12px; border-radius: 99px; margin-bottom: 12px;
+    }
+    .calc-card h2 { font-size: 25px; font-weight: 900; margin-bottom: 6px; }
+    .calc-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .c-lbl { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: var(--teal-dark); margin-bottom: 6px; }
+    .c-sel {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--ink); font-size: 14px; font-weight: 700; margin-bottom: 14px;
+    }
+    .c-total {
+      background: var(--mint); border-radius: 16px; padding: 16px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    }
+
+    section.sec { padding: 60px 0; border-top: 1px solid var(--border); }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15.5px; }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .pkg {
+      background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: 0.2s;
+    }
+    .pkg:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .pkg h3 { font-size: 20px; font-weight: 800; margin: 10px 0 8px; }
+    .pkg p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .pkg-price { font-weight: 900; font-size: 17px; color: var(--teal); }
+
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 30px; }
+    .rev { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .rev p { font-size: 14px; font-style: italic; margin: 8px 0 12px; }
+
+    details.faq {
+      background: var(--white); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; margin-bottom: 10px;
+    }
+    details.faq summary { font-weight: 800; cursor: pointer; }
+    details.faq p { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+    .cta-banner {
+      background: var(--teal-dark); color: #fff; border-radius: 24px; padding: 34px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+
+    footer {
+      background: var(--teal-dark); color: rgba(255,255,255,0.8);
+      padding: 36px 0 48px; font-size: 13.5px; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .pkg-grid, .rev-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .badges { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo-strip">
+    Dubai's Trusted Home &amp; Villa Cleaning Service <span>•</span> Background-Checked Staff <span>•</span> Same-Day Booking Across Dubai
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="spark">✦</span>
+        <div class="brand-txt">
+          <strong>GOLDEN MAID</strong>
+          <small>Dubai Home &amp; Villa Care</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#calculator">Price Calculator</a>
+        <a href="#services">Cleaning Services</a>
+        <a href="#reviews">Reviews &amp; FAQ</a>
+        <a href="#contact">Book Now</a>
+      </nav>
+
+      <a href="tel:+971558829104" class="btn btn-teal" style="padding: 10px 18px; font-size: 13.5px;">
+        +971 55 882 9104
+      </a>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="hero-grid">
+      <div>
+        <div class="trust-pill">★ 4.9 Rated · Marina, Downtown, JVC, Palm Jumeirah &amp; All Dubai</div>
+        <h1>Spotless Apartments, Villas &amp; Offices Across Dubai</h1>
+        <p class="hero-sub">
+          Trained, uniformed, and insured Filipino &amp; international cleaning professionals. Flexible hourly maid service, move-in deep cleaning, and sofa/mattress steam sanitization.
+        </p>
+        <div class="hero-btns">
+          <a href="#services" class="btn btn-teal">Explore Cleaning Packages</a>
+          <a href="#contact" class="btn btn-outline">Contact Support →</a>
+        </div>
+        <div class="badges">
+          <div class="b-box">
+            <strong>35 AED/hr</strong>
+            <span>Transparent hourly rates</span>
+          </div>
+          <div class="b-box">
+            <strong>Eco-Safe</strong>
+            <span>Pet &amp; kid-friendly products</span>
+          </div>
+          <div class="b-box">
+            <strong>60 Mins</strong>
+            <span>Express arrival in Dubai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-card" id="calculator">
+        <span class="c-tag">Instant AED Price Calculator</span>
+        <h2>Calculate Your Cleaning</h2>
+        <p>Select property size, duration, and supplies — book immediately via WhatsApp.</p>
+
+        <label class="c-lbl">1. Property Size:</label>
+        <select class="c-sel" id="homeSize" onchange="calcClean()">
+          <option value="2">Studio / 1 Bedroom Apartment (2 Hours rec.)</option>
+          <option value="3" selected>2 Bedroom Apartment (3 Hours rec.)</option>
+          <option value="4">3 Bedroom Apartment / Townhouse (4 Hours rec.)</option>
+          <option value="6">Luxury Villa (6 Hours / 2 Maids rec.)</option>
+        </select>
+
+        <label class="c-lbl">2. Cleaning Supplies &amp; Equipment:</label>
+        <select class="c-sel" id="cleanSupplies" onchange="calcClean()">
+          <option value="0">I have my own cleaning materials (35 AED/hr)</option>
+          <option value="10" selected>Include Eco-Friendly Materials &amp; Vacuum (45 AED/hr)</option>
+        </select>
+
+        <label class="c-lbl">3. Preferred Day:</label>
+        <select class="c-sel" id="cleanDay">
+          <option>Today (Express Slot)</option>
+          <option>Tomorrow Morning (09:00 AM)</option>
+          <option>Tomorrow Afternoon (02:00 PM)</option>
+          <option>This Weekend</option>
+        </select>
+
+        <div class="c-total">
+          <div>
+            <div style="font-size: 12px; color: var(--teal-dark); font-weight: 700;" id="cleanNote">3 Hours · With Materials</div>
+            <div style="font-size: 13px; font-weight: 800;">Total Estimate:</div>
+          </div>
+          <div style="font-size: 28px; font-weight: 900; color: var(--teal-dark);" id="cleanTotal">135 AED</div>
+        </div>
+
+        <button class="btn btn-wa" style="width: 100%;" onclick="sendCleanWA()">
+          📲 Book This Slot via WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+  <section id="services" class="sec container">
+    <div class="sec-head">
+      <h2>Our Dubai Cleaning Services</h2>
+      <p>Tailored packages for busy residents, families, Airbnb hosts, and offices</p>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <div>
+          <span style="font-size: 28px;">✨</span>
+          <h3>Standard Home &amp; Maid Service</h3>
+          <p>Dusting, vacuuming, mopping, kitchen surface sanitizing, bathroom scrubbing, and ironing on request.</p>
+        </div>
+        <span class="pkg-price">From 35 AED / hour</span>
+      </div>
+
+      <div class="pkg">
+        <div>
+          <span style="font-size: 28px;">🏡</span>
+          <h3>Move-In / Move-Out Deep Cleaning</h3>
+          <p>Intensive top-to-bottom sanitization of empty or furnished villas, cabinets, balcony glass, and appliances.</p>
+        </div>
+        <span class="pkg-price">From 299 AED / flat</span>
+      </div>
+
+      <div class="pkg">
+        <div>
+          <span style="font-size: 28px;">🛋️</span>
+          <h3>Sofa, Carpet &amp; Mattress Steam</h3>
+          <p>Hot-water extraction and antibacterial steam cleaning to remove stains, dust mites, and odors.</p>
+        </div>
+        <span class="pkg-price">From 149 AED</span>
+      </div>
+
+      <div class="pkg">
+        <div>
+          <span style="font-size: 28px;">🔑</span>
+          <h3>Holiday Home &amp; Airbnb Turnover</h3>
+          <p>Hotel-grade linen change, bathroom restocking, and guest-ready inspection between check-outs.</p>
+        </div>
+        <span class="pkg-price">From 120 AED</span>
+      </div>
+
+      <div class="pkg">
+        <div>
+          <span style="font-size: 28px;">🏢</span>
+          <h3>Office &amp; Commercial Cleaning</h3>
+          <p>Daily or weekly workspace maintenance, glass partitions, pantry care, and sanitization.</p>
+        </div>
+        <span class="pkg-price">Custom Monthly Plan</span>
+      </div>
+
+      <div class="pkg">
+        <div>
+          <span style="font-size: 28px;">🪟</span>
+          <h3>Window &amp; Balcony Glass Wash</h3>
+          <p>Streak-free interior and exterior glass cleaning to remove Dubai sand and dust buildup.</p>
+        </div>
+        <span class="pkg-price">From 110 AED</span>
+      </div>
+    </div>
+  </section>
+  <section id="reviews" class="sec container">
+    <div class="sec-head">
+      <h2>Loved by Dubai Homeowners</h2>
+      <p>Over 2,500+ spotless apartments and villas across Dubai</p>
+    </div>
+
+    <div class="rev-grid">
+      <div class="rev">
+        <div style="color: #F59E0B;">★★★★★</div>
+        <p>"Punctual, thorough, and super polite! My 2BR in Dubai Marina looks like a 5-star hotel suite every week."</p>
+        <strong style="font-size: 12.5px; color: var(--muted);">— Nadia S., Dubai Marina</strong>
+      </div>
+      <div class="rev">
+        <div style="color: #F59E0B;">★★★★★</div>
+        <p>"Booked move-in deep cleaning for our villa in Arabian Ranches. Their team arrived with all machines and left everything sparkling."</p>
+        <strong style="font-size: 12.5px; color: var(--muted);">— David W., Arabian Ranches</strong>
+      </div>
+      <div class="rev">
+        <div style="color: #F59E0B;">★★★★★</div>
+        <p>"Easy WhatsApp booking and very fair AED pricing. Definitely the best cleaning service we've tried in Downtown."</p>
+        <strong style="font-size: 12.5px; color: var(--muted);">— Fatima A., Downtown Dubai</strong>
+      </div>
+    </div>
+
+    <details class="faq" open>
+      <summary>Do your maids bring cleaning supplies and vacuum cleaners?</summary>
+      <p>Yes! Simply select "Include Eco-Friendly Materials &amp; Vacuum" in our calculator and our team arrives fully equipped.</p>
+    </details>
+    <details class="faq">
+      <summary>Which areas of Dubai do you cover?</summary>
+      <p>We cover all major Dubai communities including Dubai Marina, JBR, JLT, Downtown, Business Bay, JVC, Palm Jumeirah, Dubai Hills, and Mirdif.</p>
+    </details>
+  </section>
+
+  <section id="contact" class="sec container">
+    <div class="cta-banner">
+      <div style="max-width: 580px;">
+        <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; color: #FDE68A; margin-bottom: 6px;">
+          Fast WhatsApp Booking · 7 Days a Week
+        </div>
+        <h2 style="font-size: 30px; font-weight: 900; margin-bottom: 10px;">
+          Golden Maid Cleaning · Dubai, UAE
+        </h2>
+        <p style="font-size: 14.5px; opacity: 0.9;">
+          Phone &amp; WhatsApp: +971 55 882 9104 · Email: info@goldenmaid.ae
+        </p>
+      </div>
+      <a href="https://wa.me" target="_blank" class="btn btn-wa">
+        📲 Book Now on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;">
+      <span>© Golden Maid Cleaning Services · Dubai, United Arab Emirates</span>
+      <span>Modern Website Redesign Concept · Built for Mobile &amp; WhatsApp Booking</span>
+    </div>
+  </footer>
+
+  <script>
+    function calcClean() {
+      const hrs = Number(document.getElementById('homeSize').value);
+      const sup = Number(document.getElementById('cleanSupplies').value);
+      const rate = 35 + sup;
+      const total = hrs * rate;
+      document.getElementById('cleanNote').textContent = hrs + ' Hours · ' + (sup > 0 ? 'With Materials' : 'Without Materials');
+      document.getElementById('cleanTotal').textContent = total + ' AED';
+    }
+
+    function sendCleanWA() {
+      const homeSel = document.getElementById('homeSize');
+      const supSel = document.getElementById('cleanSupplies');
+      const daySel = document.getElementById('cleanDay');
+      const price = document.getElementById('cleanTotal').textContent;
+      const msg = [
+        'Hello Golden Maid Cleaning! I would like to book a cleaning slot:',
+        '',
+        '• Property: ' + homeSel.options[homeSel.selectedIndex].text,
+        '• Materials: ' + supSel.options[supSel.selectedIndex].text,
+        '• Preferred Time: ' + daySel.value,
+        '• Estimated Total: ' + price
+      ].join('\n');
+      window.open('https://wa.me' + encodeURIComponent(msg), '_blank');
+    }
+  </script>
+
+</body>
+</html>
